@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collective — Buy together. Save together.</title>
+<style>
+:root{
+  --ink:#17211d;--muted:#718078;--green:#176b4b;--green2:#21845d;--lime:#d9f36a;
+  --cream:#f7f8f3;--white:#fff;--line:#e8ece6;--orange:#f3a45b;--shadow:0 16px 50px rgba(22,43,32,.08);
+  --radius:20px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}
+.topbar{height:42px;background:#143d2e;color:#dce9df;font-size:12px;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:.2px}
+.topbar b{color:var(--lime);font-weight:700}.nav{height:78px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;letter-spacing:-.8px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:var(--lime);font-size:19px}
+.navlinks{display:flex;align-items:center;gap:30px;color:#526159;font-size:13px;font-weight:650}.navlinks a{color:inherit;text-decoration:none}.navlinks a:hover{color:var(--green)}
+.nav-actions{display:flex;align-items:center;gap:12px}.location{font-size:12px;color:#536158;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.btn{border:0;border-radius:11px;padding:12px 17px;font-size:13px;font-weight:750;transition:.2s}.btn:hover{transform:translateY(-1px)}.btn-dark{background:var(--green);color:white}.btn-dark:hover{background:#10563b}.btn-light{background:#eef4ed;color:var(--green)}
+.hero{padding:65px 0 56px;overflow:hidden;background:radial-gradient(circle at 84% 22%,#e4f1d7 0,transparent 28%),linear-gradient(115deg,#f7f8f3 45%,#eff5e9)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:50px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);background:#e8f2e8;border-radius:30px;padding:8px 12px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;background:#62a96e;border-radius:50%}
+h1{font-size:clamp(42px,5.2vw,66px);line-height:1.04;letter-spacing:-3.5px;margin:20px 0 18px;max-width:620px}h1 span{color:var(--green);position:relative} .hero-copy{font-size:16px;line-height:1.7;color:#65736b;max-width:520px;margin:0 0 27px}
+.searchbox{background:white;border:1px solid #e7ece5;border-radius:15px;padding:7px;display:flex;gap:8px;max-width:570px;box-shadow:0 12px 30px rgba(24,58,38,.07)}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:0 13px;color:var(--ink);font-size:13px}.searchbox input::placeholder{color:#a1aaa4}.searchbox button{white-space:nowrap}
+.trustline{display:flex;align-items:center;gap:17px;margin-top:22px;color:#7b8981;font-size:11px}.avatars{display:flex;padding-left:5px}.avatars span{width:26px;height:26px;border-radius:50%;border:2px solid var(--cream);margin-left:-6px;background:#d4e4d4;display:grid;place-items:center;font-size:9px;font-weight:800;color:#315a43}.trustline strong{color:#3c5145}
+.hero-visual{min-height:400px;position:relative;display:grid;place-items:center}.visual-card{width:min(100%,440px);background:#fff;border:1px solid #e8eee6;border-radius:24px;padding:20px;box-shadow:0 25px 70px rgba(31,69,43,.13);transform:rotate(2deg);position:relative;z-index:2}
+.visual-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.visual-head small{font-size:10px;color:#8a968f;font-weight:750;letter-spacing:.8px;text-transform:uppercase}.live{font-size:10px;color:#278357;background:#e9f7ed;padding:6px 9px;border-radius:20px;font-weight:800}
+.car-art{height:160px;border-radius:16px;background:linear-gradient(135deg,#e9f1e8,#f4f5ec);display:grid;place-items:center;overflow:hidden;position:relative}.car-art:before{content:"";position:absolute;width:280px;height:80px;background:#d8e7d5;border-radius:50%;bottom:-35px;left:50px}.car{width:280px;height:90px;position:relative;z-index:1;margin-top:20px}.car-body{position:absolute;bottom:15px;left:15px;width:250px;height:54px;background:linear-gradient(140deg,#286c51,#164b39);border-radius:55px 75px 20px 20px;box-shadow:inset 0 -7px 0 rgba(0,0,0,.12)}.car-top{position:absolute;left:67px;top:3px;width:135px;height:48px;background:#2c7558;clip-path:polygon(18% 0,78% 0,100% 100%,0 100%);border-radius:20px 20px 0 0}.window{position:absolute;left:81px;top:9px;width:105px;height:33px;background:#c8ddd0;clip-path:polygon(17% 0,76% 0,100% 100%,0 100%);opacity:.95}.wheel{position:absolute;bottom:0;width:39px;height:39px;background:#202c27;border:7px solid #e6ebe5;border-radius:50%;z-index:2}.wheel.one{left:52px}.wheel.two{right:51px}.car-light{position:absolute;right:17px;bottom:43px;width:13px;height:8px;border-radius:4px;background:#f7d49a;z-index:3}
+.product-info{display:flex;justify-content:space-between;align-items:flex-start;margin-top:17px}.product-info h3{font-size:16px;margin:0 0 5px;letter-spacing:-.4px}.product-info p{margin:0;color:#89948d;font-size:11px}.price-pill{background:#f0f6eb;color:var(--green);padding:8px 10px;border-radius:9px;font-size:11px;font-weight:850}
+.progress-wrap{margin-top:18px}.progress-meta{display:flex;justify-content:space-between;font-size:11px;color:#718078;margin-bottom:8px}.progress-meta strong{color:var(--green)}.progress{height:8px;background:#edf1eb;border-radius:10px;overflow:hidden}.progress span{display:block;width:72%;height:100%;background:linear-gradient(90deg,#1d714e,#8bc36b);border-radius:10px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid #edf0eb}.member-stack{display:flex;align-items:center}.member-stack span{width:25px;height:25px;border-radius:50%;background:#e7d9c9;border:2px solid white;margin-left:-6px;font-size:9px;display:grid;place-items:center;color:#604a38;font-weight:800}.member-stack span:first-child{margin-left:0}.member-stack small{margin-left:9px;color:#7b8880;font-size:10px}
+.float-note{position:absolute;z-index:3;background:white;border:1px solid #e8eee6;border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}.float-note b{display:block;font-size:17px;color:var(--green)}.float-note small{font-size:10px;color:#87938b}.note-top{top:30px;right:-7px;transform:rotate(-5deg)}.note-bottom{bottom:27px;left:-17px;transform:rotate(-4deg)}.spark{position:absolute;right:25px;bottom:78px;font-size:28px;color:#d7a64d}
+.stats{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0}.stat{padding:4px 25px;border-right:1px solid var(--line)}.stat:first-child{padding-left:0}.stat:last-child{border:0}.stat strong{display:block;font-size:23px;letter-spacing:-1px}.stat span{font-size:11px;color:#849087}
+.section{padding:76px 0}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px;gap:20px}.section-kicker{font-size:10px;color:var(--green);font-weight:850;letter-spacing:1.1px;text-transform:uppercase}.section h2{font-size:34px;letter-spacing:-1.5px;margin:8px 0 7px}.section-sub{font-size:13px;color:#7b8981;margin:0;line-height:1.6}.text-link{color:var(--green);font-size:12px;font-weight:800;text-decoration:none;white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.category{background:white;border:1px solid var(--line);border-radius:16px;padding:19px 17px;transition:.2s;cursor:pointer}.category:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cbdcc9}.cat-icon{width:43px;height:43px;background:#edf5e9;border-radius:13px;display:grid;place-items:center;font-size:22px;margin-bottom:17px}.category h3{font-size:13px;margin:0 0 5px}.category p{font-size:10px;color:#89948d;margin:0}
+.groups-section{background:#f0f4ed}.group-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.group-card{background:white;border:1px solid #e6ece4;border-radius:18px;overflow:hidden;transition:.2s}.group-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.group-image{height:150px;display:grid;place-items:center;position:relative;overflow:hidden}.group-image.car-bg{background:linear-gradient(135deg,#dcebe0,#eff1e8)}.group-image.phone-bg{background:linear-gradient(135deg,#e5e6f2,#f2f1f7)}.group-image.sofa-bg{background:linear-gradient(135deg,#f2e7dc,#f7f1e9)}.mini-car{width:210px;height:70px;position:relative}.mini-car:before{content:"";position:absolute;left:10px;bottom:13px;width:190px;height:43px;border-radius:50px 65px 15px 15px;background:#35775c}.mini-car:after{content:"";position:absolute;left:55px;top:0;width:110px;height:35px;clip-path:polygon(20% 0,78% 0,100% 100%,0 100%);background:#4c9270}.mini-wheel{position:absolute;bottom:0;left:42px;width:31px;height:31px;border:6px solid #e8eee7;border-radius:50%;background:#25312b;z-index:2}.mini-wheel.w2{left:153px}.phone{width:72px;height:112px;border:6px solid #293b36;background:linear-gradient(145deg,#8ca8a2,#e3e9e5);border-radius:15px;box-shadow:20px 10px 0 -4px #abb8c3;transform:rotate(-9deg)}.sofa{width:190px;height:70px;background:#b77c53;border-radius:20px 20px 12px 12px;position:relative;box-shadow:inset 0 -12px rgba(0,0,0,.08)}.sofa:before{content:"";position:absolute;left:-9px;right:-9px;bottom:-10px;height:17px;background:#8e6043;border-radius:8px}.sofa:after{content:"";position:absolute;left:15px;right:15px;top:-15px;height:44px;background:#d19a70;border-radius:14px}
+.group-tag{position:absolute;top:13px;left:13px;background:white;border-radius:7px;padding:6px 8px;font-size:9px;font-weight:800;color:#47745a}.group-body{padding:17px}.group-top{display:flex;justify-content:space-between;align-items:center}.group-top small{font-size:10px;color:#87938b}.status{font-size:9px;color:#2c8458;background:#e9f6ec;border-radius:20px;padding:6px 8px;font-weight:800}.group-body h3{font-size:16px;margin:12px 0 5px;letter-spacing:-.4px}.group-body p{font-size:11px;color:#89948d;margin:0}.group-progress{margin:17px 0 14px}.group-progress .progress{height:6px}.group-progress .progress-meta{font-size:10px}.group-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eef1ec;padding-top:13px}.group-bottom strong{font-size:12px}.group-bottom strong span{font-size:10px;font-weight:500;color:#89948d}.join{background:#eaf3e9;color:var(--green);border:0;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:850}.join:hover{background:var(--green);color:white}
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:38px}.step{position:relative;padding-top:16px}.step:not(:last-child):after{content:"";position:absolute;top:37px;left:58px;width:calc(100% - 35px);border-top:1px dashed #cbd8ca}.step-num{width:42px;height:42px;border-radius:13px;background:#e8f2e6;color:var(--green);display:grid;place-items:center;font-size:13px;font-weight:900;position:relative;z-index:1}.step h3{font-size:14px;margin:17px 0 7px}.step p{font-size:11px;line-height:1.7;color:#829087;margin:0;max-width:220px}
+.feature-band{padding:0 0 76px}.feature-inner{background:#173e2e;border-radius:24px;padding:38px 44px;color:white;display:flex;align-items:center;justify-content:space-between;gap:30px;overflow:hidden;position:relative}.feature-inner:after{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:170px;top:-190px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.025)}.feature-inner h2{font-size:28px;letter-spacing:-1px;margin:0 0 9px;max-width:540px}.feature-inner p{font-size:12px;color:#c1d2c7;margin:0;line-height:1.7}.feature-inner .btn{background:var(--lime);color:#1b3829;position:relative;z-index:1;white-space:nowrap}
+footer{background:#fff;border-top:1px solid var(--line);padding:32px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}.footer-copy{font-size:10px;color:#87938b}.footer-links{display:flex;gap:22px}.footer-links a{font-size:10px;color:#718078;text-decoration:none}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,30,22,.48);z-index:50;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{background:white;border-radius:20px;width:min(460px,100%);padding:25px;box-shadow:0 25px 90px rgba(0,0,0,.2)}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h3{margin:0;font-size:20px}.close{border:0;background:#f0f3ef;width:32px;height:32px;border-radius:9px;font-size:18px}.modal p{font-size:12px;color:#7a8880;line-height:1.6}.field{margin:14px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border:1px solid #e1e8df;border-radius:10px;outline:0;font-size:12px;background:white}.field input:focus,.field select:focus{border-color:#6ca883}.modal .btn{width:100%;margin-top:7px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#173e2e;color:white;padding:12px 18px;border-radius:10px;font-size:12px;z-index:60;transition:.25s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.navlinks{display:none}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-visual{min-height:380px}.hero-copy{max-width:650px}.category-grid{grid-template-columns:repeat(3,1fr)}.group-grid{grid-template-columns:repeat(2,1fr)}.group-card:last-child{display:none}.stats-grid{grid-template-columns:repeat(2,1fr);row-gap:18px}.stat:nth-child(2){border:0}.how-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}.step:nth-child(2):after{display:none}}
+@media(max-width:600px){.wrap{width:min(100% - 30px,1180px)}.topbar{font-size:10px}.nav{height:66px}.brand{font-size:18px}.location{display:none}.nav-actions .btn{padding:10px 12px}.hero{padding:45px 0 35px}h1{font-size:44px;letter-spacing:-2.5px}.hero-copy{font-size:14px}.searchbox{flex-wrap:wrap}.searchbox input{height:42px;flex-basis:100%}.searchbox button{width:100%}.hero-visual{min-height:350px}.visual-card{padding:14px}.car-art{height:130px}.note-top{right:-4px;top:0}.note-bottom{left:-4px;bottom:5px}.stats-grid{padding:19px 0}.stat{padding:4px 12px}.stat strong{font-size:19px}.section{padding:54px 0}.section-head{align-items:flex-start;flex-direction:column}.section h2{font-size:29px}.category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.category{padding:14px}.group-grid{grid-template-columns:1fr}.group-card:last-child{display:block}.how-grid{grid-template-columns:1fr 1fr;gap:22px 15px}.step:after{display:none!important}.feature-band{padding-bottom:50px}.feature-inner{padding:28px 23px;display:block}.feature-inner h2{font-size:24px}.feature-inner .btn{margin-top:20px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="topbar"><b>EARLY ACCESS</b> &nbsp; Bring buyers together. Unlock better group deals. &nbsp; <span>✦</span></div>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <div class="brand"><span class="brand-mark">↗</span> collective<span style="color:var(--green)">.</span></div>
+    <nav class="navlinks"><a href="#explore">Explore deals</a><a href="#how">How it works</a><a href="#categories">Categories</a><a href="#sellers">For sellers</a></nav>
+    <div class="nav-actions"><span class="location">⌖ Bengaluru, IN</span><button class="btn btn-dark" onclick="openModal('signin')">Sign in</button></div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="eyebrow"><i></i> Smarter way to shop together</div>
+   <h1>More buyers.<br>More <span>leverage.</span><br>Better deals.</h1>
+   <p class="hero-copy">Find people who want the same product, combine your buying power, and unlock exclusive offers from sellers. Great deals are better when shared.</p>
+   <form class="searchbox" onsubmit="event.preventDefault();searchGroups()">
+    <input id="searchInput" placeholder="What are you planning to buy? e.g. Hyundai Creta" aria-label="Search products">
+    <button class="btn btn-dark" type="submit">Find a buying group&nbsp; →</button>
+   </form>
+   <div class="trustline"><div class="avatars"><span>AK</span><span>RS</span><span>PM</span><span>+2</span></div><span><strong>Join buyers with the same goal</strong> · No commitment to explore</span></div>
+  </div>
+  <div class="hero-visual">
+   <div class="float-note note-top"><b>₹45,000*</b><small>Example group savings</small></div>
+   <div class="visual-card">
+    <div class="visual-head"><small>Trending buying group</small><span class="live">● GROUP FORMING</span></div>
+    <div class="car-art"><div class="car"><div class="car-top"></div><div class="window"></div><div class="car-body"></div><div class="wheel one"></div><div class="wheel two"></div><div class="car-light"></div></div></div>
+    <div class="product-info"><div><h3>Hyundai Creta</h3><p>Compact SUV · Bengaluru</p></div><span class="price-pill">Group deal</span></div>
+    <div class="progress-wrap"><div class="progress-meta"><span>Buyer group progress</span><strong>12 / 20 buyers</strong></div><div class="progress"><span></span></div></div>
+    <div class="card-foot"><div class="member-stack"><span>AK</span><span>RS</span><span>PM</span><span>VJ</span><small>+8 buyers joined</small></div><button class="join" onclick="openModal('join')">View group →</button></div>
+   </div>
+   <div class="float-note note-bottom"><b>One group. One goal.</b><small>Every buyer negotiates together.</small></div><div class="spark">✳</div>
+  </div>
+ </div>
+</section>
+
+<section class="stats"><div class="wrap stats-grid">
+ <div class="stat"><strong>Collective power</strong><span>Individual interest becomes group demand</span></div>
+ <div class="stat"><strong>Seller competition</strong><span>Compare offers from multiple sellers</span></div>
+ <div class="stat"><strong>Clear pricing</strong><span>See the full offer, not just a discount</span></div>
+ <div class="stat"><strong>Buyer choice</strong><span>You decide whether to purchase</span></div>
+</div></section>
+
+<section class="section" id="categories"><div class="wrap">
+ <div class="section-head"><div><div class="section-kicker">Explore together</div><h2>What are you shopping for?</h2><p class="section-sub">Start with a category. Find a group that matches what you need.</p></div><a class="text-link" href="#explore">Browse all categories ↗</a></div>
+ <div class="category-grid">
+  <div class="category" onclick="selectCategory('Cars')"><div class="cat-icon">🚘</div><h3>Cars</h3><p>New cars & variants</p></div>
+  <div class="category" onclick="selectCategory('Bikes & scooters')"><div class="cat-icon">🏍️</div><h3>Bikes & scooters</h3><p>Ride more, spend less</p></div>
+  <div class="category" onclick="selectCategory('Mobiles')"><div class="cat-icon">📱</div><h3>Mobiles</h3><p>Phones & accessories</p></div>
+  <div class="category" onclick="selectCategory('Electronics')"><div class="cat-icon">💻</div><h3>Electronics</h3><p>Laptops & gadgets</p></div>
+  <div class="category" onclick="selectCategory('Home & living')"><div class="cat-icon">🛋️</div><h3>Home & living</h3><p>Furniture & appliances</p></div>
+ </div>
+</div></section>
+
+<section class="section groups-section" id="explore"><div class="wrap">
+ <div class="section-head"><div><div class="section-kicker">Live buyer communities</div><h2>Groups worth joining</h2><p class="section-sub">Join an existing group and help unlock a stronger offer.</p></div><a class="text-link" href="#explore" onclick="showToast('You are viewing all featured groups')">View all groups ↗</a></div>
+ <div class="group-grid" id="groupGrid">
+  <article class="group-card" data-search="hyundai creta car suv bengaluru"><div class="group-image car-bg"><span class="group-tag">🚘 AUTOMOBILES</span><div class="mini-car"><i class="mini-wheel"></i><i class="mini-wheel w2"></i></div></div><div class="group-body"><div class="group-top"><small>📍 Bengaluru · Closes in 8 days</small><span class="status">Forming</span></div><h3>Hyundai Creta</h3><p>Petrol / Diesel · Multiple variants</p><div class="group-progress"><div class="progress-meta"><span>12 of 20 buyers</span><strong>60%</strong></div><div class="progress"><span style="width:60%"></span></div></div><div class="group-bottom"><strong>20 <span>target buyers</span></strong><button class="join" onclick="joinGroup('Hyundai Creta')">Join group →</button></div></div></article>
+  <article class="group-card" data-search="iphone 16 mobile smartphone electronics"><div class="group-image phone-bg"><span class="group-tag">📱 ELECTRONICS</span><div class="phone"></div></div><div class="group-body"><div class="group-top"><small>📍 Bengaluru · Closes in 5 days</small><span class="status">Offer requested</span></div><h3>iPhone 16</h3><p>128 GB · Any available colour</p><div class="group-progress"><div class="progress-meta"><span>18 of 25 buyers</span><strong>72%</strong></div><div class="progress"><span style="width:72%"></span></div></div><div class="group-bottom"><strong>25 <span>target buyers</span></strong><button class="join" onclick="joinGroup('iPhone 16')">Join group →</button></div></div></article>
+  <article class="group-card" data-search="sofa furniture home living three seater"><div class="group-image sofa-bg"><span class="group-tag">🏠 HOME & LIVING</span><div class="sofa"></div></div><div class="group-body"><div class="group-top"><small>📍 Bengaluru · Closes in 12 days</small><span class="status">Forming</span></div><h3>3-seater sofa</h3><p>Modern design · Neutral colours</p><div class="group-progress"><div class="progress-meta"><span>7 of 15 buyers</span><strong>47%</strong></div><div class="progress"><span style="width:47%"></span></div></div><div class="group-bottom"><strong>15 <span>target buyers</span></strong><button class="join" onclick="joinGroup('3-seater sofa')">Join group →</button></div></div></article>
+ </div>
+ <p style="font-size:10px;color:#87938b;margin:18px 0 0">Illustrative demo groups and progress figures. Offers and savings are confirmed by participating sellers.</p>
+</div></section>
+
+<section class="section" id="how"><div class="wrap">
+ <div class="section-head"><div><div class="section-kicker">Simple by design</div><h2>From individual interest to group deal.</h2><p class="section-sub">You stay in control. We bring the buying power together.</p></div></div>
+ <div class="how-grid">
+  <div class="step"><div class="step-num">01</div><h3>Find your product</h3><p>Choose what you want, including the model, variant, location and buying timeline.</p></div>
+  <div class="step"><div class="step-num">02</div><h3>Join a buying group</h3><p>Join buyers with similar requirements. Verify your interest to build trusted demand.</p></div>
+  <div class="step"><div class="step-num">03</div><h3>Sellers compete</h3><p>We invite relevant sellers to submit group quotations with clear pricing and terms.</p></div>
+  <div class="step"><div class="step-num">04</div><h3>Choose your best deal</h3><p>Compare offers and purchase directly from the seller when you are ready.</p></div>
+ </div>
+</div></section>
+
+<section class="feature-band" id="sellers"><div class="wrap"><div class="feature-inner"><div><div class="section-kicker" style="color:var(--lime);margin-bottom:12px">For dealerships & sellers</div><h2>More qualified buyers. One organised group.</h2><p>Reach customers who are already interested in your products.<br>Submit a group offer and compete on transparent pricing.</p></div><button class="btn" onclick="openModal('seller')">Become a selling partner&nbsp; →</button></div></div></section>
+</main>
+<footer><div class="wrap footer-inner"><div><div class="brand" style="font-size:17px"><span class="brand-mark" style="width:29px;height:29px;font-size:16px">↗</span> collective.</div><div class="footer-copy" style="margin-top:9px">© 2026 Collective. Buy together. Save together.</div></div><div class="footer-links"><a href="#how">How it works</a><a href="#sellers">Partner with us</a><a href="mailto:hello@example.com">Contact</a><a href="#top">Privacy & terms</a></div></div></footer>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal">
+ <div class="modal-head"><h3 id="modalTitle">Welcome to Collective</h3><button class="close" onclick="closeModal()">×</button></div>
+ <p id="modalDesc">Create an account to join buying groups and get updates on offers.</p>
+ <div id="modalFields">
+  <div class="field"><label>Your name</label><input placeholder="Enter your full name"></div>
+  <div class="field"><label>Mobile number</label><input placeholder="+91 98765 43210" inputmode="tel"></div>
+ </div>
+ <button class="btn btn-dark" onclick="submitModal()">Continue</button>
+ <p style="font-size:10px;margin-bottom:0">Demo interaction only. No information is submitted or stored.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+let modalMode='signin';
+function openModal(mode){
+ modalMode=mode;const title=document.getElementById('modalTitle'),desc=document.getElementById('modalDesc'),fields=document.getElementById('modalFields');
+ if(mode==='seller'){title.textContent='Become a selling partner';desc.textContent='Tell us a little about your business. Our team will connect with you.';fields.innerHTML='<div class="field"><label>Business / showroom name</label><input placeholder="Your business name"></div><div class="field"><label>Contact person</label><input placeholder="Full name"></div><div class="field"><label>Work email or mobile</label><input placeholder="Email or phone number"></div><div class="field"><label>Product category</label><select><option>Automobiles</option><option>Electronics</option><option>Home & living</option><option>Other</option></select></div>'}
+ else if(mode==='join'){title.textContent='Join a buying group';desc.textContent='Create a buyer profile to follow the group, confirm your requirements and receive seller offers.';fields.innerHTML='<div class="field"><label>Your name</label><input placeholder="Enter your full name"></div><div class="field"><label>Mobile number</label><input placeholder="+91 98765 43210" inputmode="tel"></div><div class="field"><label>Buying timeline</label><select><option>Within 30 days</option><option>Within 1–3 months</option><option>Just exploring</option></select></div>'}
+ else{title.textContent='Welcome to Collective';desc.textContent='Sign in or create an account to join buying groups and track offers.';fields.innerHTML='<div class="field"><label>Mobile number</label><input placeholder="+91 98765 43210" inputmode="tel"></div>'}
+ document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open')}
+function submitModal(){closeModal();showToast(modalMode==='seller'?'Thanks! Partner enquiry captured in this demo.':'Thanks! This demo flow is ready for authentication integration.')}
+function joinGroup(name){openModal('join');document.getElementById('modalDesc').textContent='You are interested in '+name+'. Create a buyer profile to follow the group and receive its offers.'}
+function selectCategory(cat){document.getElementById('searchInput').value=cat;document.getElementById('explore').scrollIntoView({behavior:'smooth'});showToast('Showing featured groups. Search for a specific product to narrow results.')}
+function searchGroups(){const q=document.getElementById('searchInput').value.trim().toLowerCase();let count=0;document.querySelectorAll('.group-card').forEach(card=>{const match=!q||card.dataset.search.includes(q)||q.split(' ').some(w=>w.length>3&&card.dataset.search.includes(w));card.style.display=match?'':'none';if(match)count++});document.getElementById('explore').scrollIntoView({behavior:'smooth'});showToast(count?count+' matching group(s) shown':'No exact demo match. You can start a new group in the full platform.')}
+let toastTimer;function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body>
+</html>
